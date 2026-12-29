@@ -69,7 +69,7 @@
     }
     .brand-tag {
       font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px;
-      color: var(--muted); background: var(--primary-light); color: var(--primary);
+      background: var(--primary-light); color: var(--primary);
       padding: 2px 7px; border-radius: 99px; margin-left: 2px;
     }
 
@@ -1009,7 +1009,6 @@
       }
     ];
 
-    // Deterministic UID & 32-char SHA-style Hash Generator
     function generateCodes(subjCode, name, course, workload, dates) {
       const input = `${subjCode}|${name}|${course}|${workload}|${dates}`.toLowerCase();
       let h1 = 0x811c9dc5, h2 = 0x9e3779b9, h3 = 0x243f6a88, h4 = 0xb7e15162;
@@ -1063,7 +1062,6 @@
       catch { return []; }
     }
 
-    // CERTIFICATE HTML TEMPLATE
     function buildCertificateHTML(cert, verifyUrl) {
       const domain = verifyUrl.replace(/^https?:\/\//, '').split('/')[0];
       const qrSrc = 'https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=' + encodeURIComponent(verifyUrl);
@@ -1141,7 +1139,6 @@
       return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     }
 
-    // VIEW SWITCHER
     function switchView(name) {
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       document.getElementById('view-' + name).classList.add('active');
@@ -1151,7 +1148,6 @@
       if (name === 'studio') updateStudioLive();
     }
 
-    // CATALOG RENDERING
     let activeCategory = 'All';
 
     function setCategory(cat, btn) {
@@ -1195,7 +1191,6 @@
       }).join('');
     }
 
-    // INTERACTIVE VIDEO PLAYER
     let currentCourseIdx = 0;
     let currentLessonIdx = 0;
     let completedLessons = {};
@@ -1302,7 +1297,6 @@
       renderPlayer();
     }
 
-    // VERIFICATION LOGIC
     let activeVerifyUrl = '';
 
     function showVerifiedCertificate(cert) {
@@ -1348,7 +1342,6 @@
       navigator.clipboard.writeText(activeVerifyUrl).then(() => alert('Verification link copied!'));
     }
 
-    // REGISTRAR / CERTIFICATE STUDIO
     let studioVerifyLink = '';
 
     function initStudio() {
@@ -1398,7 +1391,6 @@
       navigator.clipboard.writeText(studioVerifyLink).then(() => alert('QR Verification link copied!'));
     }
 
-    // INIT ON LOAD
     window.addEventListener('DOMContentLoaded', () => {
       filterCourses();
       initStudio();
